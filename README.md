@@ -47,7 +47,7 @@ Coordinates: Stadt Zürich publishes in **LV95 (EPSG:2056)**. The app requests L
 ## Run it locally
 
 ```bash
-uv venv -p 3.12 .venv && uv pip install -p .venv -r requirements-dev.txt
+uv sync                                     # Python 3.12, versions pinned in uv.lock
 .venv/bin/shiny run --port 8000 app.py      # http://localhost:8000/?dataset=geo_park
 .venv/bin/python -m pytest -q
 ```
@@ -58,7 +58,7 @@ The project must be **public** (a Renku rule for apps).
 
 1. In the Renku project, add a session launcher of type **App**, built from code:
    - repository: `https://github.com/SwissDataScienceCenter/renku-odz-app`
-   - builder: `python`, frontend: `none` (the `Procfile` starts Shiny on `$RENKU_SESSION_PORT`)
+   - builder: `python`, frontend: `none` (dependencies from `pyproject.toml` + `uv.lock`; the `Procfile` starts Shiny on `$RENKU_SESSION_PORT`)
    - resource class: the smallest one (1 CPU, 4 GB is plenty)
 2. Set environment variables on the launcher:
 

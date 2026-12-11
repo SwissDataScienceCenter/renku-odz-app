@@ -1,0 +1,22 @@
+[project]
+name = "renku-odz-app"
+version = "0.1.0"
+description = "Open Data Zürich catalogue app for Renku"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "shiny==1.5.0",
+    "requests==2.32.5",
+    "pandas==2.3.3",
+    "pyarrow==21.0.0",
+    "geopandas==1.1.1",
+    "pyogrio==0.11.1",
+    "folium==0.20.0",
+    "matplotlib==3.10.7",
+]
+
+[dependency-groups]
+dev = ["pytest==8.4.2"]
+
+[tool.uv]
+package = false
